@@ -45,3 +45,12 @@ References: [ConsoleMods Microsoft Dashboard](https://consolemods.org/wiki/Xbox_
 ## Controller-friendly file manager
 
 `EXPDRIVE/360str2USB/config/file-manager-ui.json` defines the planned controller interaction: D-pad navigation, A to open, B to go back, X for actions, Y for details, and LB/RB for paging. The layout uses a folder tree and file list. Copy, move, rename, and delete remain disabled until a verified on-console runtime and safe storage API exist. The specification requires path-traversal protection, no symlink following, confirmation before writes/deletes, no automatic formatting, no NAND access, and preservation of unknown files. This is a specification only, not a working Xbox 360 file manager.
+
+
+## Browser prototype
+
+| Component | Status | Notes |
+|---|---|---|
+| Browser file-manager prototype | Implemented (demo only) | `prototype/index.html`; sample data, folder navigation, details view, keyboard controls; no Xbox/HDD connection; read-only |
+
+The prototype is a browser UI demonstration, not a console executable or a live view of EXPDRIVE. No file mutations are implemented.
