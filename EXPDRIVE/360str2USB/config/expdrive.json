@@ -1,0 +1,33 @@
+{
+  "project": "360str2USB",
+  "schemaVersion": 1,
+  "volumeLabel": "EXPDRIVE",
+  "target": {
+    "console": "Xbox 360 Slim",
+    "dashboard": "2.0.17559.0",
+    "driveCapacityGb": 250
+  },
+  "storage": {
+    "defaultDestination": "usb",
+    "allowInternalStorage": false,
+    "internalStorageRequiresExplicitOptIn": true,
+    "neverFormatAutomatically": true,
+    "neverDeleteUnknownFiles": true
+  },
+  "paths": {
+    "root": "360str2USB",
+    "downloads": "360str2USB/downloads",
+    "backups": "360str2USB/backups",
+    "themes": "360str2USB/themes",
+    "mods": "360str2USB/mods",
+    "apps": "360str2USB/apps",
+    "logs": "360str2USB/logs",
+    "docs": "360str2USB/docs"
+  },
+  "status": {
+    "exploit": "unverified",
+    "homebrewExecution": "not-established",
+    "dashboardSwitching": "not-implemented",
+    "modernBrowser": "not-implemented"
+  }
+}
