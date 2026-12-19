@@ -1,32 +1,39 @@
 # Implementation status
 
-Last updated: initial 360str2USB scaffold.
+Last updated: EXPDRIVE target clarified as the renamed 250 GB internal-bay HDD.
 
 | Feature | Status | Notes |
 |---|---|---|
-| EXPDRIVE directory layout | Implemented as files/spec | Must be copied to USB and tested on-console |
-| USB configuration | Implemented | JSON schema version 1 |
-| USB layout validator | Implemented | Read-only computer-side check |
+| EXPDRIVE directory layout | Implemented as files/spec | Target is the 250 GB HDD installed in the Xbox 360 Slim HDD bay, not USB storage |
+| EXPDRIVE configuration | Implemented | Schema version 2; records internal-HDD target and expected `Hdd1:\\` mount point |
+| Directory layout validator | Implemented | Read-only computer-side check of a supplied directory; script retains historical filename `validate_usb.py` |
+| HDD mount/filesystem verification | Not verified | Must be checked on the actual console; configuration is not proof of access |
 | Kai's Mod Menu | Specification | Not executable yet |
 | DevKit-style menu | Specification | Not a real DevKit environment |
-| Internal storage option | Disabled by default | Requires a supported implementation |
+| Secondary/internal storage option | Disabled by default | Any additional target requires explicit opt-in |
 | Dashboard switching | Research only | 17559 uses a `dash.xex` executable with associated resources; old Blades/NXE builds need compatibility handling, not a blind file-extension conversion. No switching implementation exists. |
-| Modern browser | Not implemented | USB storage alone cannot provide a browser runtime |
+| Modern browser | Not implemented | Storage alone cannot provide a browser runtime |
 | Startup sound | Not implemented | Feasibility unknown |
 | 2K/4K 60 FPS | Not supported as a software promise | Xbox 360 hardware/output limitations |
 | Console emulation | Not implemented | Per-console feasibility research required |
 | Disc tray controls | Not implemented | Mechanical response cannot be guaranteed |
 
+## EXPDRIVE storage target
+
+EXPDRIVE is the user's renamed 250 GB HDD installed in the Xbox 360 Slim's internal HDD bay. It is not a USB flash drive or external USB HDD. The configuration records `Hdd1:\\` as the expected console mount point, which still needs on-console verification.
+
+The computer-side directory validator only checks a path supplied by the user. It does not connect to the console, inspect the HDD bay, or prove that an Xbox 360 application can access the drive.
+
 ## Legacy dashboard compatibility note
 
-The 17559 dashboard is not a single interchangeable file format. The dashboard program is a Xenon Executable (`.xex`, commonly `dash.xex`) and it relies on supporting resources. Older Blades/NXE dashboard executables were built for older system software. Community documentation describes special compatibility patches/plugins to run them on a 17559 kernel on already-modified consoles. This project must first identify the exact files, versions, dependencies, and supported execution environment. It must not rewrite or convert retail system files blindly, and this is not available on an unmodified retail console just by placing files on USB.
+The 17559 dashboard is not a single interchangeable file format. The dashboard program is a Xenon Executable (`.xex`, commonly `dash.xex`) and it relies on supporting resources. Older Blades/NXE dashboard executables were built for older system software. Community documentation describes special compatibility patches/plugins to run legacy dashboard executables on a 17559 kernel on already-modified consoles. This project must first identify the exact files, versions, dependencies, and supported execution environment. It must not rewrite or convert retail system files blindly, and this is not available on an unmodified retail console just by placing files on storage.
 
 References: [ConsoleMods Microsoft Dashboard](https://consolemods.org/wiki/Xbox_360%3AMicrosoft_Dashboard), [ConsoleMods Getting Started](https://consolemods.org/wiki/Xbox_360%3AGetting_Started), [Free60 System Software](https://free60.org/System-Software/360_System_Software/).
 
 ## Next validation steps
 
-1. Copy the `EXPDRIVE/` directory to a USB drive without formatting it.
-2. Run the read-only validator on a computer.
-3. Check how the Xbox 360 recognizes the configured USB storage.
-4. Record the actual filesystem, available capacity, and console-visible folder behavior.
+1. Confirm the Xbox 360 recognizes the 250 GB HDD in the HDD bay.
+2. Verify the console-visible storage mount name/path and filesystem behavior without formatting or repartitioning.
+3. Confirm the project directory can be placed and read using a supported file-management method.
+4. Record available capacity and folder behavior.
 5. Do not proceed to dashboard or NAND modifications based on this scaffold.
