@@ -28,6 +28,7 @@ An Xbox 360 modding and exploit-research project focused on the **EXPDRIVE**, a 
 
 ### User interface
 - [x] Define Kai's Mod Menu entries and button sequence.
+- [x] Specify a controller-friendly EXPDRIVE file manager UI and safety rules.
 - [x] Define the DevKit-style menu entry and button sequence.
 - [ ] Implement a real launcher after a verified execution environment is available.
 - [ ] Add themes and settings.
@@ -91,7 +92,9 @@ The configuration records the expected console mount point as `Hdd1:\\`. This is
 4. If checking a mounted copy on a computer, run `python tools/validate_usb.py /path/to/EXPDRIVE`. The script name is historical; it validates a directory layout and does not require USB hardware.
 5. Optionally run `python tools/inspect_expdrive.py /path/to/EXPDRIVE` for a read-only capacity and layout report.
 6. Run `python tools/storage_manager.py /path/to/EXPDRIVE` to list the project folder contents as JSON.
-7. Keep original files backed up. All three tools are read-only.
+7. Keep original files backed up. All computer-side tools are read-only.
+
+The controller-friendly file manager is currently a UI specification at `EXPDRIVE/360str2USB/config/file-manager-ui.json`. It defines D-pad navigation, A/B controls, details/actions screens, and safety constraints. It is not an executable Xbox 360 application; write operations remain disabled until a verified execution environment and storage interface exist.
 
 ## Project safety
 
