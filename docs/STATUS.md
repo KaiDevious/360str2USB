@@ -9,6 +9,7 @@ Last updated: EXPDRIVE target clarified as the renamed 250 GB internal-bay HDD.
 | Directory layout validator | Implemented | Read-only computer-side check of a supplied directory; script retains historical filename `validate_usb.py` |
 | EXPDRIVE inspector | Implemented | Read-only report of supplied path, available capacity, and expected folder presence; does not verify Xbox mount point |
 | EXPDRIVE storage browser | Implemented | Read-only JSON inventory of project files/folders; reports symlinks without following them |
+| Controller-friendly file manager UI | Specification | D-pad/A/B/X/Y navigation and two-pane layout defined; no executable console UI; write actions disabled |
 | HDD mount/filesystem verification | Not verified | Must be checked on the actual console; configuration is not proof of access |
 | Kai's Mod Menu | Specification | Not executable yet |
 | DevKit-style menu | Specification | Not a real DevKit environment |
@@ -39,3 +40,8 @@ References: [ConsoleMods Microsoft Dashboard](https://consolemods.org/wiki/Xbox_
 3. Confirm the project directory can be placed and read using a supported file-management method.
 4. Record available capacity and folder behavior.
 5. Do not proceed to dashboard or NAND modifications based on this scaffold.
+
+
+## Controller-friendly file manager
+
+`EXPDRIVE/360str2USB/config/file-manager-ui.json` defines the planned controller interaction: D-pad navigation, A to open, B to go back, X for actions, Y for details, and LB/RB for paging. The layout uses a folder tree and file list. Copy, move, rename, and delete remain disabled until a verified on-console runtime and safe storage API exist. The specification requires path-traversal protection, no symlink following, confirmation before writes/deletes, no automatic formatting, no NAND access, and preservation of unknown files. This is a specification only, not a working Xbox 360 file manager.
