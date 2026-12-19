@@ -1,27 +1,28 @@
 # 360str2USB
 
-A USB-first Xbox 360 modding/exploit thing that is just 360str2hax... But usb.. Anyway have fun with this project and give ideas!
+An Xbox 360 modding and exploit-research project focused on the **EXPDRIVE**, a renamed 250 GB HDD installed in the Xbox 360 Slim's internal HDD bay.
 
-> **Status: Foundation / research scaffold.** This repository does not currently contain a working Xbox 360 exploit, dashboard replacement, browser, homebrew loader, or executable mod menu. A USB drive alone cannot bypass Xbox 360 signature enforcement.
+> **Status: Foundation / research scaffold.** This repository does not currently contain a working Xbox 360 exploit, dashboard replacement, browser, homebrew loader, or executable mod menu. A storage device alone cannot bypass Xbox 360 signature enforcement.
 
 ## Goals
 
-- Use a USB storage device as the default location for project data.
-- Use the volume label `EXPDRIVE` for the intended 250 GB external drive.
-- Keep downloads and project files on USB by default; internal storage is opt-in.
+- Use the internal-bay HDD named `EXPDRIVE` as the default location for project data.
+- Keep downloads and project files on EXPDRIVE by default.
+- Leave NAND and unrelated system storage untouched.
+- Make any future use of other storage an explicit opt-in.
 - Define a controller-friendly menu layout for Kai's Mod Menu.
 - Document compatibility and distinguish confirmed capabilities from ideas.
 - Build only against documented, testable interfaces.
 
 ## Feature roadmap
 
-### USB foundation
+### EXPDRIVE foundation
 - [x] Define the EXPDRIVE directory layout.
 - [x] Add a machine-readable configuration file.
-- [x] Add a layout validator for a computer.
+- [x] Add a read-only layout validator for a mounted directory.
+- [ ] Verify the HDD's console-visible mount point and filesystem behavior.
 - [ ] Test the layout on the target Xbox 360.
-- [ ] Verify available free space and filesystem behavior on-console.
-- [ ] Add an explicit opt-in internal-storage policy (only if a supported app can access it).
+- [ ] Add a supported on-console storage interface if a verified execution environment becomes available.
 
 ### User interface
 - [x] Define Kai's Mod Menu entries and button sequence.
@@ -31,7 +32,7 @@ A USB-first Xbox 360 modding/exploit thing that is just 360str2hax... But usb.. 
 - [ ] Add a guide-menu entry only if a supported dashboard integration exists.
 
 ### System ideas (research only)
-- [ ] Legacy Blades/NXE dashboard support on 17559 — investigate the actual 17559 dashboard package and executable/resource layout before attempting compatibility work. The dashboard executable is a XEX (commonly `dash.xex`); dashboard resources may use formats such as XZP. Do not assume a simple extension or file conversion makes an old dashboard compatible. Existing community reports describe kernel/API compatibility patches or plugins for running legacy `dash.xex` on a 17559 kernel; this is not a retail-console USB feature and is not implemented here. Preserve original files and validate hashes/versions before any future work.
+- [ ] Legacy Blades/NXE dashboard support on 17559 — investigate the actual 17559 dashboard package and executable/resource layout before attempting compatibility work. The dashboard executable is a XEX (commonly `dash.xex`); dashboard resources may use formats such as XZP. Do not assume a simple extension or file conversion makes an old dashboard compatible. Existing community reports describe kernel/API compatibility patches or plugins for running legacy `dash.xex` on a 17559 kernel; this is not a retail-console storage feature and is not implemented here. Preserve original files and validate hashes/versions before any future work.
 - [ ] NXE / Blades / 17559 dashboard selection — requires verified compatible dashboard assets and a supported launch path.
 - [ ] Custom startup sound — hardware/software support not established.
 - [ ] Modern web browser — no supported modern browser runtime is included yet.
@@ -42,40 +43,52 @@ A USB-first Xbox 360 modding/exploit thing that is just 360str2hax... But usb.. 
 
 ## EXPDRIVE layout
 
+EXPDRIVE is the user's renamed 250 GB HDD in the Xbox 360 Slim HDD bay. It is **not** a USB flash drive or an external USB HDD.
+
 ```
-EXPDRIVE/
-├── 360str2USB/
-│   ├── config/
-│   │   ├── expdrive.json
-│   │   └── menus.json
-│   ├── downloads/
-│   ├── backups/
-│   ├── themes/
-│   ├── mods/
-│   ├── apps/
-│   ├── logs/
-│   └── docs/
-└── (other user files are left untouched)
+EXPDRIVE: (HDD in the console's HDD bay)
+└── 360str2USB/
+    ├── config/
+    │   ├── expdrive.json
+    │   ├── menus.json
+    │   ├── dashboard-library.json
+    │   └── dashboard-hash-catalog.json
+    ├── downloads/
+    ├── backups/
+    ├── themes/
+    ├── mods/
+    ├── apps/
+    ├── logs/
+    └── docs/
 ```
 
-The validator in `tools/validate_usb.py` checks this project's expected folders on a computer. It does not format, partition, modify, or delete anything on the drive.
+The configuration records the expected console mount point as `Hdd1:\\`. This is a target setting to verify on the actual console, not proof that a program can currently access the drive. The computer-side validator checks a directory supplied to it; it does not communicate with the Xbox 360 or modify the HDD.
+
+## Storage safety
+
+- Default project storage target: EXPDRIVE (the internal-bay HDD).
+- Do not format, repartition, or initialize the HDD automatically.
+- Do not delete or overwrite unknown files.
+- Do not treat NAND or console system storage as project storage.
+- Any future secondary-storage option must require explicit user selection.
+- Back up important data before changing the HDD's contents.
 
 ## Important Xbox 360 limitations
 
-- Standard USB storage is not an arbitrary code-execution mechanism.
+- Standard storage access is not an arbitrary code-execution mechanism.
 - Dashboard switching and unsigned homebrew require a separately established, compatible execution environment.
-- A modern browser cannot be installed merely by copying browser files to USB.
+- A modern browser cannot be installed merely by copying browser files to the HDD.
 - The DevKit-style menu in this repository is a UI specification, not an actual Xbox Development Kit mode.
-- Do not overwrite NAND, flash firmware, or replace dashboard system files as part of the USB setup.
+- Do not overwrite NAND, flash firmware, or replace dashboard system files as part of storage setup.
 
 ## Getting started
 
-1. Prepare a USB drive using the Xbox 360's supported storage configuration.
-2. Give the drive the volume label `EXPDRIVE` if the host operating system allows it.
-3. Copy the contents of the `EXPDRIVE/` folder in this repository to the root of the USB drive.
-4. Run `python tools/validate_usb.py /path/to/EXPDRIVE` on a computer to check the directory layout.
+1. Confirm that the 250 GB HDD is installed in the Xbox 360 Slim's HDD bay and is recognized by the console.
+2. Preserve existing content; do not format the drive just to apply this project layout.
+3. Place the project's `360str2USB/` folder on EXPDRIVE only through a supported file-management method.
+4. If checking a mounted copy on a computer, run `python tools/validate_usb.py /path/to/EXPDRIVE`. The script name is historical; it validates a directory layout and does not require USB hardware.
 5. Keep original files backed up. The validator is read-only.
 
 ## Project safety
 
-Only test on consoles and storage devices you own or have permission to use. Treat all exploit ideas as unverified until independently reproduced. Never label a menu mockup, configuration file, or USB folder as a working exploit.
+Only test on consoles and storage devices you own or have permission to use. Treat all exploit ideas as unverified until independently reproduced. Never label a menu mockup, configuration file, or storage folder as a working exploit.
