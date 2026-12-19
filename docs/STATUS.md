@@ -8,6 +8,7 @@ Last updated: EXPDRIVE target clarified as the renamed 250 GB internal-bay HDD.
 | EXPDRIVE configuration | Implemented | Schema version 2; records internal-HDD target and expected `Hdd1:\\` mount point |
 | Directory layout validator | Implemented | Read-only computer-side check of a supplied directory; script retains historical filename `validate_usb.py` |
 | EXPDRIVE inspector | Implemented | Read-only report of supplied path, available capacity, and expected folder presence; does not verify Xbox mount point |
+| EXPDRIVE storage browser | Implemented | Read-only JSON inventory of project files/folders; reports symlinks without following them |
 | HDD mount/filesystem verification | Not verified | Must be checked on the actual console; configuration is not proof of access |
 | Kai's Mod Menu | Specification | Not executable yet |
 | DevKit-style menu | Specification | Not a real DevKit environment |
@@ -23,7 +24,7 @@ Last updated: EXPDRIVE target clarified as the renamed 250 GB internal-bay HDD.
 
 EXPDRIVE is the user's renamed 250 GB HDD installed in the Xbox 360 Slim's internal HDD bay. It is not a USB flash drive or external USB HDD. The configuration records `Hdd1:\\` as the expected console mount point, which still needs on-console verification.
 
-The computer-side directory validator and EXPDRIVE inspector only check a path supplied by the user. The inspector reports total, used, and free capacity plus expected folder presence. Neither tool connects to the console, inspects the HDD bay, verifies the console mount point, or proves that an Xbox 360 application can access the drive.
+The computer-side directory validator and EXPDRIVE inspector only check a path supplied by the user. The inspector reports total, used, and free capacity plus expected folder presence. The storage browser lists the project tree and does not follow symbolic links. None of these tools connects to the console, inspects the HDD bay, verifies the console mount point, or proves that an Xbox 360 application can access the drive.
 
 ## Legacy dashboard compatibility note
 
