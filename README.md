@@ -21,6 +21,7 @@ An Xbox 360 modding and exploit-research project focused on the **EXPDRIVE**, a 
 - [x] Add a machine-readable configuration file.
 - [x] Add a read-only layout validator for a mounted directory.
 - [x] Add a read-only EXPDRIVE inspector for directory layout and available capacity.
+- [x] Add a read-only storage browser for project files and folders.
 - [ ] Verify the HDD's console-visible mount point and filesystem behavior.
 - [ ] Test the layout on the target Xbox 360.
 - [ ] Add a supported on-console storage interface if a verified execution environment becomes available.
@@ -89,7 +90,8 @@ The configuration records the expected console mount point as `Hdd1:\\`. This is
 3. Place the project's `360str2USB/` folder on EXPDRIVE only through a supported file-management method.
 4. If checking a mounted copy on a computer, run `python tools/validate_usb.py /path/to/EXPDRIVE`. The script name is historical; it validates a directory layout and does not require USB hardware.
 5. Optionally run `python tools/inspect_expdrive.py /path/to/EXPDRIVE` for a read-only capacity and layout report.
-6. Keep original files backed up. Both tools are read-only.
+6. Run `python tools/storage_manager.py /path/to/EXPDRIVE` to list the project folder contents as JSON.
+7. Keep original files backed up. All three tools are read-only.
 
 ## Project safety
 
