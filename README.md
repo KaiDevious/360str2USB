@@ -31,6 +31,7 @@ A USB-first Xbox 360 modding and interoperability research project, inspired by 
 - [ ] Add a guide-menu entry only if a supported dashboard integration exists.
 
 ### System ideas (research only)
+- [ ] Legacy Blades/NXE dashboard support on 17559 — investigate the actual 17559 dashboard package and executable/resource layout before attempting compatibility work. The dashboard executable is a XEX (commonly `dash.xex`); dashboard resources may use formats such as XZP. Do not assume a simple extension or file conversion makes an old dashboard compatible. Existing community reports describe kernel/API compatibility patches or plugins for running legacy `dash.xex` on a 17559 kernel; this is not a retail-console USB feature and is not implemented here. Preserve original files and validate hashes/versions before any future work.
 - [ ] NXE / Blades / 17559 dashboard selection — requires verified compatible dashboard assets and a supported launch path.
 - [ ] Custom startup sound — hardware/software support not established.
 - [ ] Modern web browser — no supported modern browser runtime is included yet.
