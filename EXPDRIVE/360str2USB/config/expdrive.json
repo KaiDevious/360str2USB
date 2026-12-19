@@ -1,14 +1,18 @@
 {
   "project": "360str2USB",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "volumeLabel": "EXPDRIVE",
   "target": {
     "console": "Xbox 360 Slim",
     "dashboard": "2.0.17559.0",
-    "driveCapacityGb": 250
+    "driveCapacityGb": 250,
+    "driveType": "internal_hdd",
+    "installationLocation": "Xbox 360 HDD bay"
   },
   "storage": {
-    "defaultDestination": "usb",
+    "device": "internal_hdd",
+    "defaultDestination": "EXPDRIVE",
+    "consoleMountPoint": "Hdd1:\\",
     "allowInternalStorage": false,
     "internalStorageRequiresExplicitOptIn": true,
     "neverFormatAutomatically": true,
