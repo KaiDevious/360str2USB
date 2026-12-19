@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "id": "kai-file-manager",
+  "title": "EXPDRIVE File Manager",
+  "status": "ui-specification-only",
+  "target": {
+    "console": "Xbox 360 Slim",
+    "dashboard": "2.0.17559.0",
+    "storage": "EXPDRIVE",
+    "mountPoint": "Hdd1:\\",
+    "deviceType": "internal_hdd"
+  },
+  "input": {
+    "primary": "dpad",
+    "activate": "A",
+    "back": "B",
+    "page": [
+      "LB",
+      "RB"
+    ],
+    "details": "Y",
+    "context": "X",
+    "cancel": "B",
+    "repeatNavigation": true
+  },
+  "screens": [
+    {
+      "id": "browser",
+      "title": "EXPDRIVE",
+      "layout": "two-pane",
+      "leftPane": "folder-tree",
+      "rightPane": "file-list",
+      "footer": [
+        "A Open",
+        "B Back",
+        "X Actions",
+        "Y Details",
+        "LB/RB Pages"
+      ],
+      "emptyState": "This folder is empty."
+    },
+    {
+      "id": "details",
+      "title": "Item Details",
+      "fields": [
+        "name",
+        "type",
+        "size",
+        "modified",
+        "path"
+      ],
+      "footer": [
+        "B Back"
+      ]
+    },
+    {
+      "id": "actions",
+      "title": "File Actions",
+      "items": [
+        {
+          "id": "open",
+          "label": "Open",
+          "availability": "planned"
+        },
+        {
+          "id": "copy",
+          "label": "Copy",
+          "availability": "disabled-until-verified"
+        },
+        {
+          "id": "move",
+          "label": "Move",
+          "availability": "disabled-until-verified"
+        },
+        {
+          "id": "rename",
+          "label": "Rename",
+          "availability": "disabled-until-verified"
+        },
+        {
+          "id": "delete",
+          "label": "Delete",
+          "availability": "disabled-until-verified"
+        }
+      ]
+    }
+  ],
+  "behavior": {
+    "defaultRoot": "Hdd1:\\360str2USB\\",
+    "sort": [
+      "folders-first",
+      "name-ascending"
+    ],
+    "showHiddenFiles": false,
+    "confirmBeforeWrite": true,
+    "confirmBeforeDelete": true,
+    "preventPathTraversal": true,
+    "neverFollowSymlinks": true,
+    "neverFormatStorage": true,
+    "neverTouchNand": true,
+    "preserveUnknownFiles": true
+  },
+  "implementation": {
+    "runtime": "not-implemented",
+    "requiresVerifiedExecutionEnvironment": true,
+    "requiresVerifiedMountPoint": true,
+    "currentComputerTools": "read-only; do not connect to the Xbox or perform file operations"
+  }
+}
