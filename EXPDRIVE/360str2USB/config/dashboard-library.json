@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "project": "360str2USB",
+  "libraryMode": "reference-only",
+  "root": "360str2USB/dashboards",
+  "generations": {
+    "blades": {
+      "displayName": "Blades",
+      "knownBuildRange": "1888-6717",
+      "folder": "blades",
+      "expectedMainExecutable": "dash.xex",
+      "status": "reference-files-not-included"
+    },
+    "nxe": {
+      "displayName": "NXE",
+      "knownBuildRange": "7357-9199",
+      "folder": "nxe",
+      "expectedMainExecutable": "dash.xex",
+      "status": "reference-files-not-included"
+    },
+    "dashboard_17559": {
+      "displayName": "Dashboard 17559",
+      "knownBuild": "2.0.17559.0",
+      "folder": "17559",
+      "expectedMainExecutable": "dash.xex",
+      "status": "reference-files-not-included"
+    }
+  },
+  "integrityPolicy": {
+    "algorithm": "sha256",
+    "recordHashes": true,
+    "modifyOriginals": false,
+    "allowAutomaticInstall": false,
+    "allowSystemFileReplacement": false
+  },
+  "notes": [
+    "This manifest is an organizational template, not a dashboard download.",
+    "Do not assume files are compatible because they share a filename or XEX format.",
+    "Only add files you are authorized to possess and use.",
+    "Keep original reference files unchanged; compare hashes before and after experiments."
+  ]
+}
