@@ -1,6 +1,6 @@
 # 360str2USB
 
-A USB-first Xbox 360 modding and interoperability research project, inspired by KaiDevious/360str2hax.
+A USB-first Xbox 360 modding/exploit thing that is just 360str2hax... But usb.. Anyway have fun with this project and give ideas!
 
 > **Status: Foundation / research scaffold.** This repository does not currently contain a working Xbox 360 exploit, dashboard replacement, browser, homebrew loader, or executable mod menu. A USB drive alone cannot bypass Xbox 360 signature enforcement.
 
