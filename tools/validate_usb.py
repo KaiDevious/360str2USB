@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Read-only validator for the 360str2USB EXPDRIVE folder layout.
+"""Read-only validator for a mounted 360str2USB EXPDRIVE directory layout.
 
-This tool never formats, writes to, or deletes files on the target drive.
+The historical filename says USB, but EXPDRIVE is the internal-bay HDD.
+This tool checks a directory path; it does not communicate with the Xbox 360.
+It never formats, writes to, or deletes files on the target drive.
 Run: python tools/validate_usb.py /path/to/EXPDRIVE
 """
 from __future__ import annotations
