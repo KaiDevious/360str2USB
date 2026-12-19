@@ -15,7 +15,7 @@ class TestFileManagerUISpec(unittest.TestCase):
         target = self.spec["target"]
         self.assertEqual(target["storage"], "EXPDRIVE")
         self.assertEqual(target["deviceType"], "internal_hdd")
-        self.assertEqual(target["mountPoint"], "Hdd1:\\\\")
+        self.assertEqual(target["mountPoint"], "Hdd1:\\")
 
     def test_controller_navigation_is_defined(self):
         controls = self.spec["input"]
