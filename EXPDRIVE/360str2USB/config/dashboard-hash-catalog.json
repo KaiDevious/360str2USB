@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Exact SHA-256 matching against manually verified dashboard reference files",
+  "references": [],
+  "recordFormat": {
+    "sha256": "64-character lowercase SHA-256 hex digest",
+    "generation": "blades | nxe | 17559",
+    "dashboardVersion": "Exact version string printed by the source",
+    "fileName": "Original reference filename",
+    "source": "Where the reference came from",
+    "verified": false
+  },
+  "policy": [
+    "Only add hashes from trusted, independently verified reference files.",
+    "A matching hash identifies identical bytes; it does not prove compatibility or safety.",
+    "Do not use filenames, extensions, or guessed build ranges as proof of identity.",
+    "Do not add console-unique, copyrighted, or unauthorized files to the repository."
+  ]
+}
