@@ -99,3 +99,8 @@ The controller-friendly file manager is currently a UI specification at `EXPDRIV
 ## Project safety
 
 Only test on consoles and storage devices you own or have permission to use. Treat all exploit ideas as unverified until independently reproduced. Never label a menu mockup, configuration file, or storage folder as a working exploit.
+
+
+## Browser file-manager prototype
+
+A static, read-only visual prototype is available at `prototype/index.html`. It uses sample project entries only and demonstrates folder navigation, selection, item details, and keyboard/controller-style controls. It does not connect to the Xbox 360 or EXPDRIVE, and all write actions are disabled. Open the file directly from the repository's `prototype/` folder or publish it with GitHub Pages if Pages is configured.
