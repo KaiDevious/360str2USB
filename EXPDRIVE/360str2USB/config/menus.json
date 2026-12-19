@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "menus": [
+    {
+      "id": "devkit-style",
+      "title": "DevKit Menu",
+      "status": "specification-only",
+      "activation": ["LB", "RB", "LB", "RB", "LT"],
+      "items": [
+        { "id": "console-info", "label": "Console Information", "status": "planned" },
+        { "id": "storage-info", "label": "Storage Information", "status": "planned" },
+        { "id": "diagnostics", "label": "Diagnostics", "status": "planned" },
+        { "id": "logs", "label": "View Logs", "status": "planned" }
+      ]
+    },
+    {
+      "id": "kai-mod-menu",
+      "title": "Kai's Mod Menu",
+      "author": "KaiDevious",
+      "status": "specification-only",
+      "activation": ["LB", "RB", "LB", "RB", "RT", "A"],
+      "guideMenuEntry": {
+        "desired": true,
+        "status": "not-implemented",
+        "note": "Requires a supported dashboard integration; a USB config cannot add a Guide menu item by itself."
+      },
+      "items": [
+        { "id": "mods", "label": "Mods", "status": "planned" },
+        { "id": "themes", "label": "Themes", "status": "planned" },
+        { "id": "file-manager", "label": "USB File Manager", "status": "planned" },
+        { "id": "downloads", "label": "Downloads", "status": "planned" },
+        { "id": "settings", "label": "Settings", "status": "planned" },
+        { "id": "about", "label": "About 360str2USB", "status": "planned" }
+      ]
+    }
+  ]
+}
