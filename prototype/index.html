@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>EXPDRIVE · File Manager Prototype</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111b;--panel:#131e2d;--panel2:#1b2a3d;--line:#30435b;--text:#edf4ff;--muted:#9fb0c6;--accent:#65c8ff;--focus:#f7ca67}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a2b42 0,#0b111b 58%);color:var(--text);font:16px/1.45 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+main{max-width:1100px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:13px}.drive{width:48px;height:48px;border:1px solid #4d718e;border-radius:12px;display:grid;place-items:center;color:var(--accent);font-size:25px;background:#15283a}.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700}.brand h1{font-size:24px;margin:2px 0}.status{border:1px solid #806d3b;color:#ffdc91;background:#332b1c;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700}
+.notice{border:1px solid #765e31;background:#2a241a;color:#f6dfb4;border-radius:10px;padding:12px 15px;margin:16px 0 20px;font-size:13px}
+.toolbar,.panel,.footer{background:linear-gradient(145deg,#172538,#111c2a);border:1px solid var(--line);border-radius:12px}.toolbar{padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.path{color:var(--muted);font-family:ui-monospace,monospace;overflow-wrap:anywhere;flex:1}.path strong{color:var(--text)}
+.layout{display:grid;grid-template-columns:minmax(210px, .8fr) minmax(0,2fr);gap:14px}.panel{min-height:360px;overflow:hidden}.panel h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:14px 16px;margin:0;border-bottom:1px solid var(--line)}ul{list-style:none;margin:0;padding:8px}.item{width:100%;border:1px solid transparent;background:transparent;color:var(--text);border-radius:8px;text-align:left;padding:11px 12px;display:flex;gap:10px;align-items:center;font:inherit;cursor:pointer;min-height:44px}.item:hover{background:#1b2b40}.item[aria-selected=true]{background:#203b53;border-color:#4e8ab0;outline:1px solid #4e8ab0}.item:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.item .name{flex:1;overflow-wrap:anywhere}.kind,.size{color:var(--muted);font-size:12px}.fileicon{width:22px;text-align:center;color:var(--accent)}.empty{padding:24px;color:var(--muted)}.footer{margin-top:14px;padding:12px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.key{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;margin-right:10px}.key b{background:#26364a;color:var(--text);border:1px solid #52647a;border-radius:5px;padding:2px 7px;font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}button{font:inherit}.action{border:1px solid var(--line);border-radius:7px;padding:7px 11px;background:#1a2b40;color:var(--text);cursor:pointer}.action:disabled{opacity:.38;cursor:not-allowed}.details{padding:16px}.details dl{display:grid;grid-template-columns:110px 1fr;gap:10px;margin:0}.details dt{color:var(--muted)}.details dd{margin:0;overflow-wrap:anywhere}.crumb{color:var(--muted);padding:12px 16px;border-bottom:1px solid var(--line);font-family:ui-monospace,monospace;font-size:13px}.mobilehint{display:none;color:var(--muted);font-size:12px;margin-top:12px}
+@media(max-width:700px){main{padding:14px}.layout{grid-template-columns:1fr}.panel{min-height:220px}.status{font-size:10px}.brand h1{font-size:19px}.mobilehint{display:block}.actions{margin-left:0;width:100%}.action{flex:1}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><div class="drive" aria-hidden="true">▤</div><div><div class="eyebrow">360STR2USB · CONCEPT UI</div><h1>EXPDRIVE File Manager</h1></div></div><div class="status">DEMO · READ ONLY</div></header>
+<div class="notice"><strong>Prototype only.</strong> This page uses sample files and does not connect to your Xbox 360 or its internal HDD. No files can be changed, copied, moved, or deleted.</div>
+<div class="toolbar"><div class="path" id="path" aria-live="polite"><strong>Hdd1:\</strong> 360str2USB</div><button class="action" id="up">↑ Up one folder</button></div>
+<div class="layout">
+<section class="panel"><h2>Folders</h2><ul id="folders"></ul></section>
+<section class="panel"><h2 id="listTitle">Contents</h2><div class="crumb" id="crumb">Hdd1:\360str2USB\</div><ul id="files" aria-label="Files and folders"></ul></section>
+</div>
+<div class="footer">
+<span class="key"><b>↑ ↓</b> Select</span><span class="key"><b>Enter / A</b> Open</span><span class="key"><b>Backspace / B</b> Back</span><span class="key"><b>Y</b> Details</span><span class="key"><b>LB / RB</b> Switch pane</span>
+<div class="actions"><button class="action" id="open">A · Open</button><button class="action" id="details">Y · Details</button><button class="action" disabled title="Disabled in read-only prototype">X · Actions</button></div>
+</div>
+<p class="mobilehint">On a controller, use the D-pad and A/B/Y buttons if your browser maps them to keyboard input. Otherwise use the on-screen controls.</p>
+</main>
+<script>
+const tree={name:"360str2USB",type:"folder",children:[
+{name:"config",type:"folder",children:[
+{name:"expdrive.json",type:"file",size:"1.2 KB"},{name:"menus.json",type:"file",size:"2.4 KB"},{name:"dashboard-library.json",type:"file",size:"860 B"},{name:"dashboard-hash-catalog.json",type:"file",size:"120 B"},{name:"file-manager-ui.json",type:"file",size:"2.1 KB"}]},
+{name:"docs",type:"folder",children:[{name:"STATUS.md",type:"file",size:"3.8 KB"},{name:"DASHBOARD-INSPECTOR.md",type:"file",size:"2.0 KB"}]},
+{name:"tools",type:"folder",children:[{name:"inspect_expdrive.py",type:"file",size:"3.1 KB"},{name:"storage_manager.py",type:"file",size:"4.6 KB"},{name:"identify_dashboard.py",type:"file",size:"2.8 KB"}]}
+]};
+let stack=[tree],selected=0,pane="files",detailsMode=false;
+const $=id=>document.getElementById(id), current=()=>stack[stack.length-1], entries=()=>current().children||[];
+function render(){
+ const rows=entries();selected=Math.max(0,Math.min(selected,Math.max(0,rows.length-1)));
+ $("path").innerHTML="<strong>Hdd1:\\</strong> "+stack.map(x=>x.name).slice(1).join("\\");
+ $("crumb").textContent="Hdd1:\\"+stack.map(x=>x.name).slice(1).join("\\")+(stack.length>1?"\\":"");
+ $("listTitle").textContent=current().name;
+ $("folders").innerHTML="";
+ for(const f of rows.filter(x=>x.type==="folder")){const li=document.createElement("li");const b=document.createElement("button");b.className="item";b.textContent="📁 "+f.name;b.onclick=()=>enter(f);li.append(b);$("folders").append(li)}
+ $("files").innerHTML="";
+ if(!rows.length){$("files").innerHTML='<li class="empty">This folder is empty.</li>'}
+ rows.forEach((f,i)=>{const li=document.createElement("li"),b=document.createElement("button");b.className="item";b.setAttribute("aria-selected",String(i===selected));b.innerHTML='<span class="fileicon">'+(f.type==="folder"?"📁":"▧")+'</span><span class="name"></span><span class="size"></span>';b.querySelector(".name").textContent=f.name;b.querySelector(".size").textContent=f.type==="file"?f.size:"Folder";b.onclick=()=>{selected=i;pane="files";render()};b.ondblclick=()=>f.type==="folder"?enter(f):showDetails();li.append(b);$("files").append(li)});
+ $("up").disabled=stack.length===1;
+}
+function enter(f){if(f.type!=="folder")return;stack.push(f);selected=0;detailsMode=false;render()}
+function back(){if(stack.length>1){stack.pop();selected=0;detailsMode=false;render()}}
+function chosen(){return entries()[selected]}
+function showDetails(){const f=chosen();if(!f)return;const panel=$("files");panel.innerHTML="";const box=document.createElement("div");box.className="details";const path="Hdd1:\\"+stack.map(x=>x.name).slice(1).join("\\")+(stack.length>1?"\\":"")+" "+f.name;box.innerHTML="<dl><dt>Name</dt><dd></dd><dt>Type</dt><dd></dd><dt>Size</dt><dd></dd><dt>Path</dt><dd></dd></dl>";const dd=box.querySelectorAll("dd");dd[0].textContent=f.name;dd[1].textContent=f.type;dd[2].textContent=f.size||"—";dd[3].textContent=path;panel.append(box)}
+function openSelected(){const f=chosen();if(f?.type==="folder")enter(f);else if(f)showDetails()}
+$("up").onclick=back;$("open").onclick=openSelected;$("details").onclick=showDetails;
+document.addEventListener("keydown",e=>{const rows=entries();if(["ArrowDown","ArrowUp","ArrowLeft","ArrowRight","Enter","Backspace"].includes(e.key)||["y","Y","a","A","b","B"].includes(e.key)){e.preventDefault()}
+ if(e.key==="ArrowDown")selected=Math.min(rows.length-1,selected+1);
+ else if(e.key==="ArrowUp")selected=Math.max(0,selected-1);
+ else if(e.key==="ArrowLeft"||e.key==="ArrowRight"){pane=pane==="files"?"folders":"files"}
+ else if(e.key==="Enter"||e.key.toLowerCase()==="a")openSelected();
+ else if(e.key==="Backspace"||e.key.toLowerCase()==="b")back();
+ else if(e.key.toLowerCase()==="y")showDetails();
+ render();
+});
+render();
+</script>
+</body>
+</html>
